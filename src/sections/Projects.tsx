@@ -60,7 +60,7 @@ export function Projects() {
                 {project.title}
                 {project.ongoing && <span className="project-status">Now</span>}
               </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground group-open:hidden">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {project.summary}
               </p>
             </div>
