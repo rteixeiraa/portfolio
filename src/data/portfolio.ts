@@ -2,7 +2,7 @@ import type { Technology } from './technologies'
 
 export const profile = {
   website: 'https://rteixeira.pt/',
-  github: 'https://github.com/teixeiraa05',
+  github: 'https://github.com/rteixeiraa',
   linkedin: 'https://www.linkedin.com/in/rodrigofteixeira',
   email: 'rodrigoteixeira0913@gmail.com',
 }
@@ -88,7 +88,7 @@ export const projects: Project[] = [
     course: { name: 'Algorithm Design Project 1', academicYear: '2025/26' },
     detail:
       'MaxFlow helps scientific conference organizers assign as many submissions as possible to qualified reviewers while respecting each reviewer’s workload limit.',
-    url: 'https://github.com/teixeiraa05/da-project',
+    url: 'https://github.com/rteixeiraa/da-project',
   },
   {
     id: 'color',
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     course: { name: 'Algorithm Design Project 2', academicYear: '2025/26' },
     detail:
       'Graph Coloring compares four strategies a compiler can use to keep program values in a limited number of CPU registers. Values that are live at the same time are represented as neighbors in an interference graph.',
-    url: 'https://github.com/teixeiraa05/da-project-2',
+    url: 'https://github.com/rteixeiraa/da-project-2',
   },
   {
     id: 'pulse',
@@ -288,7 +288,7 @@ export const projects: Project[] = [
     course: { name: 'Computer Laboratory', academicYear: '2025/26' },
     detail:
       'Sushi Slash is a MINIX arcade game where players slice flying sushi and dodge bombs. They can replay a round with the same seed to compare scores.',
-    url: 'https://github.com/teixeiraa05/lcom-sushi-slash',
+    url: 'https://github.com/rteixeiraa/lcom-sushi-slash',
   },
   {
     ongoing: true,
@@ -346,7 +346,7 @@ export const projects: Project[] = [
     course: { name: 'Computer Networks', academicYear: '2026/27' },
     detail:
       'RC Lab 1 demonstrates how two computers can transfer a file over an RS-232 serial link even when the connection introduces errors. The application splits a file into packets, and the link layer uses acknowledgements and retransmissions so the receiver can reconstruct the original file.',
-    url: 'https://github.com/teixeiraa05/rc_project',
+    url: 'https://github.com/rteixeiraa/rc_project',
   },
   {
     ongoing: true,

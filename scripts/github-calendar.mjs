@@ -3,7 +3,7 @@ const resolvedId = '\0' + moduleId
 
 async function fetchCalendar() {
   const response = await fetch(
-    'https://github.com/users/teixeiraa05/contributions',
+    'https://github.com/users/rteixeiraa/contributions',
     {
       signal: AbortSignal.timeout(10_000),
     },
