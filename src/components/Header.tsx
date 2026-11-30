@@ -1,9 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Icon } from './Icon'
 
 import { ThemeToggle } from './ThemeToggle'
 
-export function Header({ cv = false }: { cv?: boolean }) {
+export function Header({
+  cv,
+  christmasControl,
+}: {
+  cv: boolean
+  christmasControl?: ReactNode
+}) {
   useEffect(() => {
     const navigate = (event: KeyboardEvent) => {
       const element = event.target
@@ -39,7 +45,13 @@ export function Header({ cv = false }: { cv?: boolean }) {
     }
   }, [cv])
   return (
-    <header className="header-layout">
+    <header
+      className={
+        christmasControl
+          ? 'header-layout flex-wrap gap-x-3 gap-y-2'
+          : 'header-layout'
+      }
+    >
       <nav className="flex items-center gap-2 min-[501px]:gap-4">
         <span className="monogram" aria-hidden="true">
           rt<span className="brand-accent">.</span>
@@ -72,9 +84,10 @@ export function Header({ cv = false }: { cv?: boolean }) {
           CV
         </a>
       </nav>
-      <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+      <div className="ml-auto flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
         <Icon name="pin" size={15} /> Porto, PT
         <ThemeToggle />
+        {christmasControl}
       </div>
     </header>
   )
