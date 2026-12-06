@@ -97,21 +97,43 @@ export function Cv() {
           <h2>Experience</h2>
           <ol className="cv-experience list-none p-0">
             {experience
-              .filter((item) => item.responsibilities)
-              .map(({ role, organizations, start, responsibilities }) => (
-                <li className="timeline-entry" key={role}>
-                  <div className="cv-line">
-                    <h3>{role}</h3>
-                    <span>{start} - present</span>
-                  </div>
-                  <p className="cv-meta">
-                    {organizations.map((org) => org.name).join(' · ')}
-                  </p>
-                  <ul className="cv-bullets">
-                    <li>{responsibilities}</li>
-                  </ul>
-                </li>
-              ))}
+              .filter(
+                (item) =>
+                  item.cvResponsibilities?.length || item.responsibilities,
+              )
+              .map(
+                ({
+                  role,
+                  organizations,
+                  start,
+                  responsibilities,
+                  cvResponsibilities,
+                  technologies,
+                }) => {
+                  const bullets = cvResponsibilities ?? [responsibilities]
+                  return (
+                    <li className="timeline-entry" key={role}>
+                      <div className="cv-line">
+                        <h3>{role}</h3>
+                        <span>{start} - present</span>
+                      </div>
+                      <p className="cv-meta">
+                        {organizations.map((org) => org.name).join(' · ')}
+                      </p>
+                      {technologies && (
+                        <p className="cv-meta">
+                          <strong>{technologies.join(' · ')}</strong>
+                        </p>
+                      )}
+                      <ul className="cv-bullets">
+                        {bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  )
+                },
+              )}
           </ol>
         </section>
         <section>
@@ -155,15 +177,20 @@ export function Cv() {
         <section>
           <h2>Skills &amp; languages</h2>
           <p>
-            <strong>Technical</strong> · Web development, C/C++, Java, Python,
-            SQL
+            <strong>Programming</strong> · TypeScript, JavaScript, C, C++, Java,
+            PHP, Python, SQL
           </p>
           <p>
-            <strong>Personal</strong> · Curiosity, proactivity, resilience,
-            problem-solving
+            <strong>Frameworks &amp; tools</strong> · Next.js, React Native,
+            Expo, Laravel, Prisma, Convex, Tailwind CSS, Docker, Git
           </p>
           <p>
-            <strong>Languages</strong> · Portuguese (native), English (fluent)
+            <strong>Data, APIs &amp; testing</strong> · PostgreSQL, SQLite, AWS
+            S3, JUnit, Vitest, Playwright, Maestro
+          </p>
+          <p>
+            <strong>Languages</strong> · Portuguese (native), English (C2
+            Proficient)
           </p>
         </section>
         <section>

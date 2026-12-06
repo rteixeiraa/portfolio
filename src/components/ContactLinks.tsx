@@ -10,7 +10,6 @@ export function ContactLinks({
 }) {
   return (
     <div className="flex flex-wrap gap-x-5 gap-y-3">
-      {showDetails}
       <a
         className="flex items-center gap-1.5 text-sm no-underline hover:underline"
         href={`mailto:${profile.email}`}
@@ -23,7 +22,7 @@ export function ContactLinks({
         href={profile.github}
       >
         <Icon name="github" />
-        GitHub
+        {showDetails ? profile.github.split('/').at(-1) : 'GitHub'}
       </a>
       <a
         className="flex items-center gap-1.5 text-sm no-underline hover:underline"
@@ -38,7 +37,9 @@ export function ContactLinks({
           href={profile.website}
         >
           <Icon name="globe" />
-          Portfolio
+          {showDetails
+            ? profile.website.replace(/^https?:\/\/|\/$/g, '')
+            : 'Portfolio'}
         </a>
       )}
     </div>

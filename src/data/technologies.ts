@@ -15,6 +15,10 @@ export const technologyIcons = {
   MINIX: '/technologies/minix.webp',
   Laravel: '/technologies/laravel.svg',
   PostgreSQL: '/technologies/postgresql.svg',
+  Docker: '/technologies/docker.svg',
+  'Tailwind CSS': '/technologies/tailwindcss.svg',
+  Vite: '/technologies/vite.svg',
+  OpenAPI: '/technologies/openapi.svg',
   Sockets: '/technologies/sockets.svg',
 }
 

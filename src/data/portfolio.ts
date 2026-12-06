@@ -38,13 +38,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'elio',
-    homeContributions: [
-      'Implemented enemy wave progression and sword combat in Java.',
-      'Built the HUD manager and added JUnit tests for melee and ranged attacks.',
-    ],
     contributions: [
-      'Contributed to a Java terminal role-playing game in which players choose a character class and fight increasingly difficult waves of enemies.',
-      'The project brought combat, character progression, and the terminal interface together so players could adapt their strategy through upgrades.',
+      'Built a Java terminal RPG featuring character classes, upgrade progression, and enemy waves.',
+      'Implemented melee sword and ranged combat mechanics alongside a real-time gameplay HUD manager.',
+      'Wrote JUnit test suites validating melee and ranged attack behavior across game states.',
     ],
     galleries: [
       {
@@ -72,13 +69,10 @@ export const projects: Project[] = [
   },
   {
     id: 'flow',
-    homeContributions: [
-      'Implemented Ford–Fulkerson in C++ and added a menu for choosing between it and Edmonds–Karp.',
-      'Exported assignment networks to Graphviz DOT so reviewer matches could be visualized.',
-    ],
     contributions: [
-      'Worked on translating conference reviewer assignment into a network-flow problem, with constraints for reviewer capacity and subject expertise.',
-      'Used Ford-Fulkerson and Edmonds-Karp to maximize valid assignments while respecting reviewer workloads.',
+      'Modeled conference-reviewer matching as a max-flow network with capacity and topic constraints.',
+      'Implemented Ford–Fulkerson in C++ with an interactive CLI to switch between max-flow solvers.',
+      'Built reviewer risk-analysis logic and Graphviz DOT network export with Doxygen documentation.',
     ],
     title: 'MaxFlow',
     date: 'Mar 2026',
@@ -92,13 +86,11 @@ export const projects: Project[] = [
   },
   {
     id: 'color',
-    homeContributions: [
-      'Implemented DSATUR graph coloring in C++ to assign registers to live values.',
-      'Refined live-range splitting and added split and spill counters to compare allocation strategies.',
-    ],
     contributions: [
-      'Compared four compiler register-allocation strategies in C++ and used interference graphs to model which values are live at the same time.',
-      'Examined how live-range splitting and spilling values to memory affect allocation when registers are limited.',
+      'Implemented the C++ interference-graph model, parser, and batch/interactive CLI architecture.',
+      'Built and optimized DSATUR graph coloring alongside greedy, spilling, and clique allocators.',
+      'Engineered live-range web splitting with gap detection, colorability checks, and spill scoring.',
+      'Added split/spill benchmarking counters, Graphviz DOT visualization, and complexity analysis.',
     ],
     title: 'Graph Coloring',
     date: 'May 2026',
@@ -112,14 +104,12 @@ export const projects: Project[] = [
   },
   {
     id: 'pulse',
-    homeContributions: [
-      'Implemented sign-up, login, and logout with PHP sessions.',
-      'Added live search for users, equipment, and classes using JavaScript fetch requests and parameterized SQLite queries in PHP.',
-      'Added personal-training reviews with SQLite storage, PHP validation, and ratings on the member dashboard.',
-    ],
     contributions: [
-      'Contributed to a gym management application built with where members book classes and personal training.',
-      'Helped design workflows for trainers to manage schedules and rosters and for administrators to oversee memberships, capacity, and equipment.',
+      'Designed the SQLite schema, migration scripts, and OOP PHP data layer for classes and bookings.',
+      'Built session-based auth, CSRF protection, role access control, profile uploads, and soft-delete.',
+      'Developed member, trainer, and admin dashboards with class enrollment and live weekly calendars.',
+      'Implemented AJAX instant search for admin tables, trainer/class filters, and async confirmations.',
+      'Built the ratings and reviews module for classes and personal training, plus toast notifications.',
     ],
     galleries: [
       {
@@ -206,15 +196,11 @@ export const projects: Project[] = [
   },
   {
     id: 'clutch',
-    homeContributions: [
-      'Led backlog prioritization and wrote user stories as Product Owner on a three-person Scrum team.',
-      'Implemented badge criteria and scheduled weekly leaderboard awards in Convex, with unit tests.',
-      'Added public-profile navigation from the React Native leaderboard and tutoring sessions, with Maestro end-to-end tests.',
-    ],
     contributions: [
-      'Served as Product Owner and developer on a three-person Agile/Scrum team, clarifying requirements, writing user stories, and prioritizing the backlog.',
-      'Coordinated with teammates in sprint planning, reviews, and retrospectives.',
-      'Implemented features for a mobile app that connects course-based tutoring requests with live chat and QR-code session verification.',
+      'Led backlog prioritization and user stories as Product Owner on a 3-person Scrum team.',
+      'Built a React Native peer-tutoring app with live chat and QR-code session verification.',
+      'Implemented badge criteria and scheduled weekly leaderboard awards in Convex with unit tests.',
+      'Added public-profile navigation across leaderboard and session screens with Maestro E2E tests.',
     ],
     youtubeId: 'JZyJXNlv0VE',
     videoPoster: '/projects/clutch/walkthrough-poster.webp',
@@ -251,13 +237,11 @@ export const projects: Project[] = [
   },
   {
     id: 'sushi',
-    homeContributions: [
-      'Implemented the boss encounter, keyboard combo handling, and boss UI in C.',
-      'Fixed mouse-rendering lag on MINIX by reworking input handling in the game loop.',
-    ],
     contributions: [
-      'Applied MINIX coursework on input and graphics drivers to a playable arcade game in C.',
-      'Contributed to a project that combines mouse-driven slicing and keyboard-controlled boss encounters. Seeded rounds let players replay the same starting conditions and compare results.',
+      'Built a C arcade game on MINIX over custom low-level input, graphics, and RTC drivers.',
+      'Engineered fixed-point gravity physics, mouse trails, cutting profiles, and quick-slash combos.',
+      'Implemented a wave scheduler with difficulty scaling, boss encounters, and keyboard combos.',
+      'Integrated RTC-seeded PRNG for deterministic round replays and built a custom bitmap font HUD.',
     ],
     galleries: [
       {
@@ -293,13 +277,11 @@ export const projects: Project[] = [
   {
     ongoing: true,
     id: 'openfloat',
-    homeContributions: [
-      'Built Laravel admin tools for filtering and editing users and inspecting their inventories.',
-      'Implemented listing moderation and report review, with Laravel feature tests for moderation actions.',
-    ],
     contributions: [
-      'Developing an open-source marketplace for Counter-Strike 2 items. The project translates collector needs into listings that show item-specific details. The marketplace is designed to support buying, selling, and auctions.',
-      'Worked on the backoffice for administration of the platform, including user management, item moderation, and analytics.',
+      'Build an open-source Counter-Strike 2 marketplace supporting item listings, trading, and auctions.',
+      'Develop Laravel admin tools for user management, inventory inspection, and platform analytics.',
+      'Implement listing moderation and report-review workflows covered by Laravel feature tests.',
+      'Design OpenAPI endpoints for marketplace operations to enforce consistency and security.',
     ],
     galleries: [
       {
@@ -320,23 +302,29 @@ export const projects: Project[] = [
     date: 'Sep 2026',
     month: '2026-09',
     summary: 'An open-source marketplace for Counter-Strike 2 items.',
-    technologies: ['Laravel', 'PostgreSQL'],
+    technologies: [
+      'PHP',
+      'Laravel',
+      'PostgreSQL',
+      'Docker',
+      'Tailwind CSS',
+      'Vite',
+      'OpenAPI',
+    ],
     course: {
       name: 'Database and Web Applications Laboratory',
       academicYear: '2026/27',
     },
     detail:
-      'OpenFloat is an open-source marketplace in development for Counter-Strike 2 collectors. It is designed to let people browse, buy, sell, and auction skins while comparing the details that distinguish individual items, such as float and paint seed.',
+      'OpenFloat is an open-source marketplace in development for Counter-Strike 2 collectors. It is designed to let people browse, buy, sell, and auction skins while comparing the details that distinguish individual items.',
     url: 'https://github.com/getopenfloat/openfloat',
   },
   {
     id: 'serial',
-    homeContributions: [
-      'Implemented packet validation and Stop-and-Wait ARQ in C, including timeout and retry handling.',
-      'Evaluated protocol efficiency with Python and plotted the results using Matplotlib.',
-    ],
     contributions: [
-      'Developed a file-transfer application in C over an RS-232 serial link using Stop-and-Wait ARQ.',
+      'Built a C Stop-and-Wait ARQ link layer over RS-232 with supervision frames, alarms, and retries.',
+      'Implemented application-layer file transfer with packet validation, error codes, and link stats.',
+      'Evaluated protocol efficiency with Python benchmarks and plotted throughput using Matplotlib.',
     ],
     title: 'File Transfer Application',
     date: 'Nov 2026',
@@ -351,13 +339,12 @@ export const projects: Project[] = [
   {
     ongoing: true,
     id: 'tcp',
-    homeTitle: 'FTP Client & Network Analysis',
     contributions: [
-      'Developed a command-line FTP client in C that parses an FTP URL, resolves and signs in to the server, then saves the file locally over a separate passive-mode TCP data connection.',
-      'The network experiments cover IP addressing and subnetting, two switch bridges, routing between subnets with Linux, NAT on a MikroTik router, and DNS. Packet captures show how ARP, ICMP, and DNS behave in the lab network.',
-      'The final experiment tests the downloader end to end and uses Wireshark to trace the FTP control and data connections, study TCP retransmissions and congestion control, and measure how a second download affects throughput.',
+      'Built a C command-line FTP client using POSIX sockets, URL parsing, and passive-mode TCP transfer.',
+      'Configured subnetting, dual switch bridges, Linux routing, MikroTik NAT, and DNS in a lab network.',
+      'Traced FTP control/data flows, ARP, DNS, and TCP congestion control end to end in Wireshark.',
     ],
-    title: 'RC Lab 2',
+    title: 'FTP Client & Network Analysis',
     date: 'Nov 2026',
     month: '2026-11',
     summary: 'An FTP downloader in C and a hands-on study of a routed network.',
@@ -368,11 +355,37 @@ export const projects: Project[] = [
   },
 ]
 
-export const experience = [
+export type ExperienceItem = {
+  role: string
+  responsibilities: string
+  cvResponsibilities?: string[]
+  technologies?: string[]
+  organizations: { name: string; logo: string }[]
+  start: string
+  context: string
+}
+
+export const experience: ExperienceItem[] = [
   {
     role: 'Technology Department Member',
     responsibilities:
-      'Contributing to an environmental report platform for Quercus as a full-stack developer on a six-person team.',
+      'Working on an environmental reporting platform for Quercus as a full-stack developer on a six-person team.',
+    cvResponsibilities: [
+      'Working on an environmental reporting platform for Quercus as a full-stack developer on a six-person team.',
+      'Develop the layout of the administrative area using Next.js and TypeScript.',
+      'Implement inside users authentication with BetterAuth and role-based access control with Prisma and PostgreSQL.',
+    ],
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'OpenAPI',
+      'Prisma',
+      'PostgreSQL',
+      'AWS S3',
+      'Tailwind CSS',
+      'Vitest',
+      'Playwright',
+    ],
     organizations: [{ name: 'JuniFEUP', logo: '/organizations/junifeup.png' }],
     start: 'Oct 2026',
     context: 'Porto',
@@ -380,7 +393,7 @@ export const experience = [
   {
     role: 'Seasonal Lifeguard',
     responsibilities:
-      'Monitor swimmers and prevent incidents in a high-responsibility environment. Protect the public and respond to emergencies, applying clear communication and teamwork.',
+      'Supervise swimmers, enforce water-safety protocols, and coordinate emergency rescue response.',
     organizations: [
       {
         name: 'Associação Humanitária de Bombeiros Voluntários de Valadares',

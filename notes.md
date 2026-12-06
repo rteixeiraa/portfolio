@@ -1,0 +1,1 @@
+- Need to fix the accordion components to not move when opened ✅
