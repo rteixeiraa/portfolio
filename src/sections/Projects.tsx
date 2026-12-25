@@ -42,6 +42,7 @@ export function Projects() {
               type="button"
               className="flex min-h-13 w-full items-center gap-3 border-t border-line px-2 py-2 text-left text-[0.95em] transition-[background-color,opacity] last-of-type:border-b hover:bg-sky-300/25 focus-visible:bg-sky-300/25 aria-expanded:bg-primary/10 aria-expanded:text-primary aria-expanded:hover:bg-sky-300/25 motion-reduce:transition-none max-[400px]:gap-2"
               aria-label={title}
+              aria-description={ongoing ? `Ongoing since ${date}` : undefined}
               aria-expanded={selected}
               aria-controls={selected ? 'details-' + id : undefined}
               onClick={() => setActive(selected ? null : id)}
@@ -59,12 +60,19 @@ export function Projects() {
                   className="size-[1.35em] shrink-0 text-primary"
                 />
               )}
-              <span className="mr-auto leading-tight">{title}</span>
+              <span className="mr-auto flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight">
+                {title}
+                {ongoing && (
+                  <span className="rounded-[3px] bg-primary/10 px-1.5 py-0.5 font-mono text-xs text-primary">
+                    NOW
+                  </span>
+                )}
+              </span>
               <time
                 dateTime={month}
-                className="font-mono text-label whitespace-nowrap text-muted-foreground max-[360px]:hidden"
+                className="font-mono text-label whitespace-nowrap text-muted-foreground max-[360px]:text-xs"
               >
-                {ongoing ? 'Now' : date}
+                {date}
               </time>
               <span aria-hidden="true" className="font-mono text-xl">
                 {selected ? '−' : '+'}
