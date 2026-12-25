@@ -324,8 +324,7 @@ export const projects: Project[] = [
     contributions: [
       'Implemented Stop-and-Wait ARQ with checksums, retransmissions and duplicate detection.',
       'Validated file size and metadata before accepting a transfer as complete.',
-      'Ran 380 transfers in Python to measure the effects of frame size, delay, errors and link speed.',
-      'Measured a rise in efficiency from 61.5% to 77.4% as frames grew from 64 to 1,000 bytes.',
+      'Used a Python script to plot the graphs and measure the effects of frame size, delay, errors and link speed.',
     ],
     galleries: [
       {
@@ -360,7 +359,6 @@ export const projects: Project[] = [
       'Built a passive FTP client in C with separate TCP sockets for commands and file data.',
       'Parsed multiline replies, masked passwords in logs and displayed download progress.',
       'Configured Linux routing, Ethernet bridges, NAT and DNS across six network experiments.',
-      'Used Wireshark to show how a second download cut the first flow from about 550 to 330 Mbit/s.',
     ],
     galleries: [
       {

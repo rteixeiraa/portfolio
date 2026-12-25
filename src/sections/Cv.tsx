@@ -71,33 +71,6 @@ export function Cv() {
           <img src={portrait} alt="Rodrigo Teixeira" />
         </header>
         <section>
-          <h2>Education</h2>
-          {education.map(
-            ({ school, qualification, dates, expectedGraduation, average }) => (
-              <article key={`${school}-${qualification}-${dates}`}>
-                <div className="cv-line">
-                  <h3>{school}</h3>
-                  <span>
-                    {dates}
-                    {expectedGraduation && (
-                      <> · Expected {expectedGraduation}</>
-                    )}
-                  </span>
-                </div>
-                <p>
-                  {qualification}
-                  {average && (
-                    <>
-                      {' '}
-                      · <strong>Average {average}</strong>
-                    </>
-                  )}
-                </p>
-              </article>
-            ),
-          )}
-        </section>
-        <section>
           <h2>Experience</h2>
           <ol className="cv-experience list-none p-0">
             {experience
@@ -180,6 +153,33 @@ export function Cv() {
           )}
         </section>
         <section>
+          <h2>Education</h2>
+          {education.map(
+            ({ school, qualification, dates, expectedGraduation, average }) => (
+              <article key={`${school}-${qualification}-${dates}`}>
+                <div className="cv-line">
+                  <h3>{school}</h3>
+                  <span>
+                    {dates}
+                    {expectedGraduation && (
+                      <> · Expected {expectedGraduation}</>
+                    )}
+                  </span>
+                </div>
+                <p>
+                  {qualification}
+                  {average && (
+                    <>
+                      {' '}
+                      · <strong>Average {average}</strong>
+                    </>
+                  )}
+                </p>
+              </article>
+            ),
+          )}
+        </section>
+        <section>
           <h2>Skills &amp; languages</h2>
           <p>
             <strong>Programming</strong> · TypeScript, JavaScript, C, C++, Java,
@@ -192,6 +192,9 @@ export function Cv() {
           <p>
             <strong>Data, APIs &amp; testing</strong> · PostgreSQL, SQLite, AWS
             S3, JUnit, Vitest, Playwright, Maestro
+          </p>
+          <p>
+            <strong>Soft</strong> · Curiosity, Proactive
           </p>
           <p>
             <strong>Languages</strong> · Portuguese (native), English (C2
