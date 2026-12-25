@@ -1,37 +1,42 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Project } from '../data/portfolio'
+import { ProjectDialog } from './ProjectDialog'
 import { ScreenshotGallery } from './ScreenshotGallery'
 
 export function ProjectMedia({ project }: { project: Project }) {
-  const { galleries = [], youtubeId, videoPoster } = project
+  const { galleries = [], title, videoPoster, youtubeId } = project
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(!videoPoster)
   const gallery = galleries[index]
+  const walkthrough = useRef<HTMLDialogElement>(null)
+  const [playing, setPlaying] = useState(false)
+
+  if (!gallery && !youtubeId) return null
 
   return (
     <div className="min-w-0">
-      <div className="media-strip flex items-end gap-2 overflow-x-auto px-1 pt-7 pb-2">
-        {videoPoster && youtubeId && (
+      <div className="media-strip flex items-end gap-2 overflow-x-auto px-1 pt-8 pb-2">
+        {youtubeId && (
           <button
             type="button"
-            className="media-thumb relative aspect-video cursor-pointer"
-            aria-expanded={playing}
-            onClick={() => setPlaying(!playing)}
+            className="media-thumb relative aspect-video"
+            aria-label="Play walkthrough"
+            onClick={() => {
+              setPlaying(true)
+              walkthrough.current?.showModal()
+            }}
           >
-            <img
-              src={videoPoster}
-              alt=""
-              loading="lazy"
-              className="block size-full rounded-[inherit] object-cover"
-            />
+            {videoPoster && (
+              <img
+                src={videoPoster}
+                alt=""
+                className="block size-full rounded-[inherit] object-cover"
+              />
+            )}
             <span
               className="action-pill action-icon absolute top-1/2 left-1/2 -translate-1/2"
               aria-hidden="true"
             >
-              {playing ? '×' : '▶'}
-            </span>
-            <span className="sr-only">
-              {playing ? 'Close walkthrough' : 'Play walkthrough'}
+              ▶
             </span>
           </button>
         )}
@@ -43,30 +48,45 @@ export function ProjectMedia({ project }: { project: Project }) {
           />
         )}
       </div>
-      {playing && youtubeId && (
-        <iframe
-          className="mt-2 block aspect-video w-full rounded-md border-0 bg-surface"
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0${videoPoster ? '&autoplay=1' : ''}`}
-          title={`${project.title} walkthrough`}
-          loading="lazy"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      )}
       {galleries.length > 1 && (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div
+          role="group"
+          aria-label="Screenshot group"
+          className="mt-2 flex flex-wrap gap-x-4 gap-y-1"
+        >
           {galleries.map(({ title }, position) => (
             <button
               type="button"
               key={title}
               aria-pressed={position === index}
               onClick={() => setIndex(position)}
-              className="action-pill gallery-filter"
+              className="border-b-2 border-transparent py-1.5 font-mono text-sm text-muted-foreground transition-colors hover:text-primary aria-pressed:border-primary aria-pressed:text-primary motion-reduce:transition-none"
             >
               {title}
             </button>
           ))}
         </div>
+      )}
+      {youtubeId && (
+        <ProjectDialog
+          dialogRef={walkthrough}
+          label={`${title} walkthrough`}
+          closeLabel="Close walkthrough"
+          onClose={() => setPlaying(false)}
+        >
+          {playing && (
+            <iframe
+              className="mt-5 aspect-video max-h-[65dvh] w-full border-0"
+              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+              title={title + ' walkthrough'}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          )}
+          <a href={`https://www.youtube.com/watch?v=${youtubeId}`}>
+            Watch on YouTube ↗
+          </a>
+        </ProjectDialog>
       )}
     </div>
   )

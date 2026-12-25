@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url'
 
 const dataDirectory = new URL('../src/data/', import.meta.url)
 const downloads = [
-  new URL('../public/RodrigoTeixeira_CV.pdf', import.meta.url),
-  new URL('../public/extended_RodrigoTeixeira_CV.pdf', import.meta.url),
+  new URL('../public/RodrigoTeixeira_CV_compact.pdf', import.meta.url),
+  new URL('../public/RodrigoTeixeira_CV_extended.pdf', import.meta.url),
 ]
 
 export function watchCv() {

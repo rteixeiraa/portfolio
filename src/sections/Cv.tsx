@@ -33,10 +33,14 @@ export function Cv() {
     : orderedProjects
 
   return (
-    <PageShell cv>
-      <main id="content">
+    <PageShell page="cv">
+      <main id="content" tabIndex={-1}>
         <nav className="cv-pdf-links" aria-label="Curriculum vitae PDFs">
-          <a href="/RodrigoTeixeira_CV.pdf" target="_blank" rel="noopener">
+          <a
+            href="/RodrigoTeixeira_CV_compact.pdf"
+            target="_blank"
+            rel="noopener"
+          >
             <span>View compact CV</span>
             <small>
               PDF <Icon name="external-link" size={16} />
@@ -44,7 +48,7 @@ export function Cv() {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
-            href="/extended_RodrigoTeixeira_CV.pdf"
+            href="/RodrigoTeixeira_CV_extended.pdf"
             target="_blank"
             rel="noopener"
           >
@@ -70,7 +74,7 @@ export function Cv() {
           <h2>Education</h2>
           {education.map(
             ({ school, qualification, dates, expectedGraduation, average }) => (
-              <article key={school}>
+              <article key={`${school}-${qualification}-${dates}`}>
                 <div className="cv-line">
                   <h3>{school}</h3>
                   <span>
@@ -105,17 +109,18 @@ export function Cv() {
                 ({
                   role,
                   organizations,
-                  start,
+                  id,
+                  dates,
                   responsibilities,
                   cvResponsibilities,
                   technologies,
                 }) => {
                   const bullets = cvResponsibilities ?? [responsibilities]
                   return (
-                    <li className="timeline-entry" key={role}>
+                    <li className="timeline-entry" key={id}>
                       <div className="cv-line">
                         <h3>{role}</h3>
-                        <span>{start} - present</span>
+                        <span>{dates}</span>
                       </div>
                       <p className="cv-meta">
                         {organizations.map((org) => org.name).join(' · ')}
@@ -196,7 +201,7 @@ export function Cv() {
         <section>
           <h2>Honors &amp; certifications</h2>
           {awardsAndCertifications.map(({ title, issuer, dates }) => (
-            <article key={title}>
+            <article key={`${title}-${issuer}-${dates}`}>
               <div className="cv-line">
                 <div className="cv-award">
                   <h3>{title}</h3>
@@ -210,7 +215,7 @@ export function Cv() {
             <h3>{academicMeritAwards.title}</h3>
             <ul className="cv-bullets">
               {academicMeritAwards.awards.map(({ school, dates }) => (
-                <li key={school}>
+                <li key={`${school}-${dates}`}>
                   {school} · {dates}
                 </li>
               ))}

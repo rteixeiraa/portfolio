@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useRef, useState } from 'react'
 import { SectionTitle } from '../components/SectionTitle'
 import snapshot, { type Snapshot } from 'virtual:github-calendar'
 
@@ -124,30 +124,29 @@ function ContributionCalendar({ snapshot }: { snapshot: Snapshot }) {
   )
 }
 
-export function ContributionActivity({ scene }: { scene?: ReactNode }) {
+export function ContributionActivity() {
   return (
     <section
-      className="activity-layout mb-10 grid items-center sm:mb-13"
+      className="activity-layout m-0 grid items-center"
       aria-labelledby="activity"
     >
-      <div className="activity-content min-w-0">
-        <SectionTitle id="activity" title="GitHub activity" />
+      <div className="min-w-0">
+        <SectionTitle id="activity" title="GitHub Contributions" />
         <div className="rounded-xl border border-line bg-surface p-5">
           {snapshot ? (
             <>
-              <p className="mb-4 text-right text-sm font-semibold">
+              <p className="mb-4 text-right font-semibold leading-[1.45] [@media(max-height:740px)]:text-[0.8125rem]/[1.32] [@media(max-height:620px)]:text-xs/[1.27]">
                 {activityAmount(snapshot.total)}
               </p>
               <ContributionCalendar snapshot={snapshot} />
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground leading-[1.45]">
               GitHub activity is currently unavailable.
             </p>
           )}
         </div>
       </div>
-      {scene}
     </section>
   )
 }

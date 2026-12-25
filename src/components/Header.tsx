@@ -1,15 +1,43 @@
-import { useEffect, type ReactNode } from 'react'
-import { Icon } from './Icon'
-
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { ThemeToggle } from './ThemeToggle'
 
+const links = [
+  { id: 'home', key: 'h', label: 'Home', href: '/#home' },
+  { id: 'projects', key: 'p', label: 'Projects', href: '/#projects' },
+  { id: 'experience', key: 'e', label: 'Experience', href: '/#experience' },
+] as const
+
+export type Page = (typeof links)[number]['id'] | 'cv'
+
 export function Header({
-  cv,
-  christmasControl,
+  page,
+  controls,
 }: {
-  cv: boolean
-  christmasControl?: ReactNode
+  page: Page
+  controls?: ReactNode
 }) {
+  const navigation = useRef<HTMLElement>(null)
+  const underline = useRef<HTMLSpanElement>(null)
+
+  useLayoutEffect(() => {
+    const nav = navigation.current
+    const line = underline.current
+    const active = nav?.querySelector('[aria-current="page"]')
+    if (!nav || !line || !active) return
+
+    const alignUnderline = () => {
+      const { left, width } = active.getBoundingClientRect()
+      line.style.transform = `translateX(${left - nav.getBoundingClientRect().left}px)`
+      line.style.width = `${width}px`
+    }
+
+    alignUnderline()
+    const observer = new ResizeObserver(alignUnderline)
+    observer.observe(nav)
+    observer.observe(active)
+    return () => observer.disconnect()
+  }, [page])
+
   useEffect(() => {
     const navigate = (event: KeyboardEvent) => {
       const element = event.target
@@ -20,8 +48,7 @@ export function Header({
         event.altKey ||
         event.ctrlKey ||
         event.metaKey ||
-        event.shiftKey ||
-        (event.key !== 'h' && event.key !== 'c')
+        event.shiftKey
       )
         return
       if (
@@ -32,62 +59,66 @@ export function Header({
           ))
       )
         return
-      if (event.key === 'c') {
-        if (!cv) document.getElementById('cv-link')?.click()
-        return
-      }
-      document.getElementById('home-link')?.click()
-      document.getElementById('home')?.focus({ preventScroll: true })
+      const link = links.find(({ key }) => key === event.key)
+      if (!link) return
+      document.getElementById(`${link.id}-link`)?.click()
+      if (link.id === 'home')
+        document.getElementById('home')?.focus({ preventScroll: true })
     }
     window.addEventListener('keydown', navigate)
     return () => {
       window.removeEventListener('keydown', navigate)
     }
-  }, [cv])
+  }, [])
+
+  const cv = page === 'cv'
+
   return (
     <header
-      className={
-        christmasControl
-          ? 'header-layout flex-wrap gap-x-3 gap-y-2'
-          : 'header-layout'
-      }
+      className={[
+        'flex items-center gap-[clamp(20px,3vw,44px)] font-mono text-[clamp(0.875rem,1.2vw,1.1rem)]/[1.4] max-[520px]:grid max-[520px]:grid-cols-[1fr_auto] max-[520px]:grid-rows-[46px_34px] max-[520px]:gap-0 print:hidden',
+        cv
+          ? 'border-b border-line pt-[1.15rem] pb-[1.025rem] min-[501px]:pt-[1.6rem] min-[501px]:pb-[1.225rem]'
+          : 'h-[var(--header-height)]',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
-      <nav className="flex items-center gap-2 min-[501px]:gap-4">
-        <span className="monogram" aria-hidden="true">
-          rt<span className="brand-accent">.</span>
-        </span>
-        <span className="font-mono text-muted-foreground" aria-hidden="true">
-          /
-        </span>
-        <a
-          id="home-link"
-          href={cv ? '/' : '#home'}
-          className="flex items-center gap-2 font-mono text-sm no-underline"
-          aria-keyshortcuts="h"
-          aria-current={cv ? undefined : 'page'}
-        >
-          <kbd aria-hidden="true" className="text-primary">
-            [h]
-          </kbd>{' '}
-          home
-        </a>
-        <a
-          id="cv-link"
-          href="/cv/"
-          className="flex items-center gap-2 font-mono text-sm no-underline"
-          aria-keyshortcuts="c"
-          aria-current={cv ? 'page' : undefined}
-        >
-          <kbd aria-hidden="true" className="text-primary">
-            [c]
-          </kbd>{' '}
-          CV
-        </a>
+      <a
+        className="monogram no-underline max-[520px]:text-[1.85rem]"
+        aria-label="Rodrigo Teixeira home"
+        href="/#home"
+      >
+        rt<span className="brand-accent">.</span>
+      </a>
+      <nav
+        ref={navigation}
+        aria-label="Portfolio"
+        className="relative mr-auto flex items-center gap-[clamp(16px,2vw,32px)] max-[520px]:col-span-full max-[520px]:row-start-2 max-[520px]:gap-6 max-[520px]:text-[clamp(12px,3.6vw,15px)]"
+      >
+        {links.map(({ id, key, label, href }) => (
+          <a
+            key={id}
+            id={`${id}-link`}
+            href={href}
+            className="py-1.5 no-underline transition-colors aria-[current]:text-primary motion-reduce:transition-none"
+            aria-keyshortcuts={key}
+            aria-current={page === id ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+        {!cv && (
+          <span
+            ref={underline}
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-primary transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+          />
+        )}
       </nav>
-      <div className="ml-auto flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-        <Icon name="pin" size={15} /> Porto, PT
+      <div className="flex items-center gap-[0.55rem] max-[520px]:col-start-2 max-[520px]:row-start-1">
         <ThemeToggle />
-        {christmasControl}
+        {controls}
       </div>
     </header>
   )

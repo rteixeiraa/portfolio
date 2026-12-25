@@ -7,8 +7,8 @@ import { preview } from 'vite'
 
 const run = promisify(execFile)
 const downloads = {
-  compact: 'RodrigoTeixeira_CV.pdf',
-  extended: 'extended_RodrigoTeixeira_CV.pdf',
+  compact: 'RodrigoTeixeira_CV_compact.pdf',
+  extended: 'RodrigoTeixeira_CV_extended.pdf',
 }
 
 const output = await mkdtemp(join(tmpdir(), 'portfolio-cv-'))

@@ -18,7 +18,14 @@ export default defineConfig({
       },
     },
   ],
-  build: { rolldownOptions: { input: ['index.html', 'cv/index.html'] } },
+  build: {
+    rolldownOptions: {
+      input:
+        process.env.CV_PRINT === '1'
+          ? ['index.html', 'cv/index.html']
+          : ['index.html'],
+    },
+  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

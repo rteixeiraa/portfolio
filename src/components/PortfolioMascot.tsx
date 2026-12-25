@@ -113,11 +113,11 @@ export function PortfolioMascot({
   }
 
   return (
-    <span className="relative -ml-[min(2.5cqi,0.8125rem)] w-[clamp(2.25rem,14cqi,4.5rem)] shrink-0 self-center">
+    <span className="absolute inset-0">
       <button
         ref={mascot}
         type="button"
-        className="mascot-button absolute top-0 left-0 z-[5] aspect-square w-full -translate-y-1/2 cursor-pointer border-0 bg-transparent p-0"
+        className="mascot-button absolute top-0 left-0 z-[5] aspect-square w-full cursor-pointer border-0 bg-transparent p-0 drop-shadow-[0_3px_0_#0005]"
         title="Change mascot kit"
         onClick={changeKit}
         onContextMenu={(event) => {

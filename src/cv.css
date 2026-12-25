@@ -115,9 +115,6 @@
     flex-direction: column-reverse;
     gap: 0.6rem;
   }
-  .cv .header-layout nav {
-    gap: 0.45rem;
-  }
 }
 @page {
   size: A4;
@@ -141,9 +138,7 @@
   body {
     background: white;
   }
-  .cv .header-layout,
-  .cv-pdf-links,
-  .cv > .sr-only {
+  .cv-pdf-links {
     display: none;
   }
   .cv main {
@@ -205,6 +200,22 @@
 }
 
 @media screen {
+  .cv {
+    font-family: Inter, sans-serif;
+  }
+  .cv .cv-identity img {
+    display: none;
+  }
+  .cv-pdf-links small,
+  .cv-line span {
+    font-size: var(--label-size);
+    color: var(--ink);
+  }
+  .cv h1,
+  .cv h3 {
+    font-family: var(--serif);
+  }
+
   .cv-experience > li {
     padding: 0 0 1.25rem 1.25rem;
   }

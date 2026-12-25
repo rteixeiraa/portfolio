@@ -322,50 +322,106 @@ export const projects: Project[] = [
   {
     id: 'serial',
     contributions: [
-      'Built a C Stop-and-Wait ARQ link layer over RS-232 with supervision frames, alarms, and retries.',
-      'Implemented application-layer file transfer with packet validation, error codes, and link stats.',
-      'Evaluated protocol efficiency with Python benchmarks and plotted throughput using Matplotlib.',
+      'Implemented Stop-and-Wait ARQ with checksums, retransmissions and duplicate detection.',
+      'Validated file size and metadata before accepting a transfer as complete.',
+      'Ran 380 transfers in Python to measure the effects of frame size, delay, errors and link speed.',
+      'Measured a rise in efficiency from 61.5% to 77.4% as frames grew from 64 to 1,000 bytes.',
     ],
-    title: 'File Transfer Application',
+    galleries: [
+      {
+        title: 'Transfer and benchmarks',
+        screenshots: [
+          {
+            src: '/projects/serial/receiver.png',
+            caption:
+              'Serial receiver logs and a byte-for-byte comparison of the transferred GIF',
+          },
+          {
+            src: '/projects/serial/efficiency-frame-size.svg',
+            caption: 'Measured and predicted transfer efficiency by frame size',
+          },
+        ],
+      },
+    ],
+    title: 'Serial File Transfer',
     date: 'Nov 2026',
     month: '2026-11',
-    summary: 'Reliable file transfer over a serial connection.',
+    summary:
+      'A file transfer protocol that recovers from transmission errors over an RS-232 serial link.',
     technologies: ['C'],
     course: { name: 'Computer Networks', academicYear: '2026/27' },
     detail:
-      'RC Lab 1 demonstrates how two computers can transfer a file over an RS-232 serial link even when the connection introduces errors. The application splits a file into packets, and the link layer uses acknowledgements and retransmissions so the receiver can reconstruct the original file.',
+      'The sender splits files into packets. The receiver checks each frame, requests retransmission when necessary and reconstructs the file without writing duplicate data.',
     url: 'https://github.com/rteixeiraa/rc_project',
   },
   {
-    ongoing: true,
     id: 'tcp',
     contributions: [
-      'Built a C command-line FTP client using POSIX sockets, URL parsing, and passive-mode TCP transfer.',
-      'Configured subnetting, dual switch bridges, Linux routing, MikroTik NAT, and DNS in a lab network.',
-      'Traced FTP control/data flows, ARP, DNS, and TCP congestion control end to end in Wireshark.',
+      'Built a passive FTP client in C with separate TCP sockets for commands and file data.',
+      'Parsed multiline replies, masked passwords in logs and displayed download progress.',
+      'Configured Linux routing, Ethernet bridges, NAT and DNS across six network experiments.',
+      'Used Wireshark to show how a second download cut the first flow from about 550 to 330 Mbit/s.',
+    ],
+    galleries: [
+      {
+        title: 'FTP and network analysis',
+        screenshots: [
+          {
+            src: '/projects/tcp/download.png',
+            caption:
+              'Local passive FTP download with a byte-for-byte file comparison',
+          },
+          {
+            src: '/projects/tcp/throughput.png',
+            caption:
+              'Wireshark throughput graph as a second download starts at 50 seconds',
+          },
+        ],
+      },
     ],
     title: 'FTP Client & Network Analysis',
-    date: 'Nov 2026',
-    month: '2026-11',
-    summary: 'An FTP downloader in C and a hands-on study of a routed network.',
+    date: 'Nov-Dec 2026',
+    month: '2026-12',
+    summary:
+      'A command-line FTP client and six experiments on how traffic moves through a routed network.',
     technologies: ['C', 'Sockets'],
     course: { name: 'Computer Networks', academicYear: '2026/27' },
     detail:
-      'A two-part Computer Networks lab that pairs building an FTP client with configuring and analyzing the network it runs on.',
+      'The client downloads a file from an FTP URL. The lab experiments trace packets across switches and routers and compare TCP throughput for single and concurrent downloads.',
   },
 ]
 
-export type ExperienceItem = {
+// Use YYYY-MM, or YYYY when the month is unknown. Omit end for ongoing roles and studies.
+type TimelineEntry = {
+  start: string
+  end?: string
+}
+
+const monthLabel = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+const formatDate = (date: string) =>
+  date.length === 4 ? date : monthLabel.format(new Date(date))
+
+const newestFirst = (a: TimelineEntry, b: TimelineEntry) =>
+  b.start.localeCompare(a.start)
+
+const dateRange = ({ start, end }: TimelineEntry, current = 'present') =>
+  `${formatDate(start)} - ${end ? formatDate(end) : current}`
+
+export type ExperienceItem = TimelineEntry & {
   role: string
   responsibilities: string
   cvResponsibilities?: string[]
   technologies?: string[]
-  organizations: { name: string; logo: string }[]
-  start: string
-  context: string
+  organizations: { name: string; logo?: string }[]
+  context?: string
 }
 
-export const experience: ExperienceItem[] = [
+const roles: ExperienceItem[] = [
   {
     role: 'Technology Department Member',
     responsibilities:
@@ -387,7 +443,7 @@ export const experience: ExperienceItem[] = [
       'Playwright',
     ],
     organizations: [{ name: 'JuniFEUP', logo: '/organizations/junifeup.png' }],
-    start: 'Oct 2026',
+    start: '2026-10',
     context: 'Porto',
   },
   {
@@ -404,17 +460,36 @@ export const experience: ExperienceItem[] = [
         logo: '/organizations/isn.png',
       },
     ],
-    start: 'Jun 2025',
+    start: '2025-06',
     context: 'Valadares',
   },
 ]
 
-export const education = [
+export const experience = roles.sort(newestFirst).map((item) => ({
+  ...item,
+  id: [
+    item.start,
+    item.role,
+    ...item.organizations.map(({ name }) => name),
+  ].join('/'),
+  dates: dateRange(item),
+  siteDates: dateRange(item, 'now'),
+}))
+
+type Study = TimelineEntry & {
+  school: string
+  logo?: string
+  qualification: string
+  expectedGraduation?: string
+  average?: string
+}
+
+const studies: Study[] = [
   {
     school: 'Faculty of Engineering, University of Porto',
     logo: '/organizations/feup.webp',
     qualification: 'BSc in Informatics and Computing Engineering',
-    dates: 'Sep 2024 - present',
+    start: '2024-09',
     expectedGraduation: 'Jun 2027',
     average: '16.03/20',
   },
@@ -422,29 +497,49 @@ export const education = [
     school: 'Escola Secundária da Maia',
     qualification:
       'Science and Technologies with Chemistry and Informatics Applications',
-    dates: '2021 - 2024',
+    start: '2021',
+    end: '2024',
   },
 ]
 
-export const awardsAndCertifications = [
+export const education = studies.sort(newestFirst).map((item) => ({
+  ...item,
+  dates: dateRange(item),
+}))
+
+type Award = TimelineEntry & {
+  title: string
+  issuer: string
+  logo?: string
+  ongoing?: boolean
+}
+
+const awards: Award[] = [
   {
     title: 'Cambridge C2 Proficiency in English · Grade B',
     issuer: 'Cambridge English',
-    dates: '2025',
+    start: '2025',
   },
   {
     title: 'Gulbenkian Merit Scholarship',
     issuer: 'Fundação Calouste Gulbenkian',
     logo: '/organizations/gulbenkian.svg',
-    dates: '2024 - present',
+    start: '2024',
+    ongoing: true,
   },
   {
     title: 'Lifeguard Certification',
     issuer: 'Instituto de Socorros a Náufragos',
     logo: '/organizations/isn.png',
-    dates: '2025 - 2028',
+    start: '2025',
+    end: '2028',
   },
 ]
+
+export const awardsAndCertifications = awards.sort(newestFirst).map((item) => ({
+  ...item,
+  dates: item.end || item.ongoing ? dateRange(item) : formatDate(item.start),
+}))
 
 export const academicMeritAwards = {
   title: 'Merit Awards for Academic Excellence',

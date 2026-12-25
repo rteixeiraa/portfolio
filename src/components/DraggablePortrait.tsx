@@ -1,4 +1,5 @@
 import { animatePortraitReturn } from './portraitReturn'
+import { PolaroidChristmasDecor } from './PolaroidChristmasDecor'
 import {
   useCallback,
   useEffect,
@@ -68,12 +69,17 @@ function locate(pin: Pin | null, bounds: ReturnType<typeof measure>): Point {
 
 export function DraggablePortrait({
   mascot,
+  winter = false,
+  className = '',
 }: {
   mascot: RefObject<HTMLButtonElement | null>
+  winter?: boolean
+  className?: string
 }) {
   const slot = useRef<HTMLDivElement>(null)
   const photo = useRef<HTMLButtonElement>(null)
   const interrupt = useRef<(() => void) | null>(null)
+  const returnSlide = useRef<Animation | null>(null)
   const drag = useRef<Drag | null>(null)
   const frame = useRef(0)
   const [pin, setPin] = useState(readPin)
@@ -99,7 +105,13 @@ export function DraggablePortrait({
     }
   }, [pin, held])
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current)
+      returnSlide.current?.cancel()
+    },
+    [],
+  )
 
   const savePin = useCallback((next: Pin | null) => {
     setPin(next)
@@ -110,6 +122,21 @@ export function DraggablePortrait({
       /* Dragging still works for this visit. */
     }
   }, [])
+
+  const preservePosition = useCallback(
+    ({ x, y }: Point, bounds: ReturnType<typeof measure>) => {
+      savePin(
+        Math.hypot(x, y) < 2
+          ? null
+          : {
+              horizontal: (bounds.origin.x + x - inset) / bounds.travel,
+              top: bounds.origin.y + y,
+            },
+      )
+      setOffset({ x, y })
+    },
+    [savePin],
+  )
 
   useEffect(() => {
     if (!pin || held) return
@@ -137,17 +164,10 @@ export function DraggablePortrait({
       )
       // Preserve the photo's current position if its return is interrupted.
       interrupt.current = () => {
-        const { x, y } = visibleOffset(target)
+        const offset = visibleOffset(target)
         stop?.()
         interrupt.current = null
-        const bounds = measure(anchor)
-        if (Math.hypot(x, y) < 2) savePin(null)
-        else
-          savePin({
-            horizontal: (bounds.origin.x + x - inset) / bounds.travel,
-            top: bounds.origin.y + y,
-          })
-        setOffset({ x, y })
+        preservePosition(offset, measure(anchor))
       }
     }, 10_000)
     const resize = () => interrupt.current?.()
@@ -158,14 +178,20 @@ export function DraggablePortrait({
       interrupt.current = null
       stop?.()
     }
-  }, [pin, held, mascot, savePin])
+  }, [pin, held, mascot, preservePosition, savePin])
 
   function start(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0 || drag.current) return
-    const { origin } = measure(slot.current!)
+    const bounds = measure(slot.current!)
+    const { origin } = bounds
     const { x, y } = visibleOffset(event.currentTarget)
     const position = { x: origin.x + x, y: origin.y + y }
     interrupt.current?.()
+    if (returnSlide.current) {
+      returnSlide.current.cancel()
+      returnSlide.current = null
+      preservePosition({ x, y }, bounds)
+    }
     const pointer = { x: event.clientX, y: event.clientY }
     drag.current = {
       id: event.pointerId,
@@ -241,12 +267,32 @@ export function DraggablePortrait({
   }
 
   function reset() {
+    const target = photo.current
+    if (!target || returnSlide.current) return
+    const { x, y } = visibleOffset(target)
     interrupt.current?.()
     savePin(null)
-    photo.current?.focus({ preventScroll: true })
+    target.focus({ preventScroll: true })
+    if (
+      Math.hypot(x, y) < 2 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return
+
+    const slide = target.animate(
+      [{ translate: `${x}px ${y}px` }, { translate: '0px 0px' }],
+      { duration: 420, easing: 'ease-out' },
+    )
+    returnSlide.current = slide
+    slide.onfinish = () => {
+      if (returnSlide.current === slide) returnSlide.current = null
+    }
   }
   return (
-    <div className="portrait-slot" ref={slot}>
+    <div
+      className={`relative m-0 aspect-[3/4] w-[min(15.6vw,24dvh)] max-[620px]:w-[min(25.5vw,19dvh)] ${className}`}
+      ref={slot}
+    >
       {pin && (
         <button
           className="absolute inset-0 cursor-pointer rounded-sm border border-dashed border-muted-foreground bg-transparent font-mono text-xs text-muted-foreground hover:text-primary"
@@ -257,7 +303,7 @@ export function DraggablePortrait({
         </button>
       )}
       <button
-        className="portrait-frame absolute inset-0 z-[4] size-full touch-none cursor-grab appearance-none select-none data-[held=true]:cursor-grabbing"
+        className="absolute inset-0 z-[4] size-full touch-none rotate-[4deg] cursor-grab appearance-none border-0 bg-transparent p-0 drop-shadow-[0_5px_#101b3580] transition-transform duration-[220ms] ease-[cubic-bezier(0.2,0.9,0.2,1.3)] select-none [--step:clamp(3px,0.36vw,7px)] data-[held=true]:scale-105 data-[held=true]:-rotate-[3deg] data-[held=true]:cursor-grabbing data-[held=true]:drop-shadow-[0_10px_#101b3560] motion-reduce:transition-none motion-reduce:data-[held=true]:rotate-[4deg]"
         type="button"
         ref={photo}
         tabIndex={-1}
@@ -272,15 +318,18 @@ export function DraggablePortrait({
         onLostPointerCapture={(event) => finish(event, false)}
         onDoubleClick={reset}
       >
-        <img
-          src={portrait}
-          alt="Rodrigo Teixeira outdoors by the water"
-          width="535"
-          height="800"
-          draggable={false}
-          className="block size-full object-cover object-[50%_46%]"
-          fetchPriority="high"
-        />
+        <span className="pixel-bezel block size-full bg-[#fffdf6] p-[min(0.78vw,1.2dvh)] pb-[min(2.65vw,4.1dvh)] shadow-[inset_0_calc(-1*var(--step))_#d3cebb] max-[620px]:p-[1.3vw] max-[620px]:pb-[4.4vw]">
+          <img
+            src={portrait}
+            alt="Rodrigo Teixeira outdoors by the water"
+            width="535"
+            height="800"
+            draggable={false}
+            className="pixel-bezel block size-full object-cover object-[50%_46%] [--step:clamp(2px,0.24vw,4px)]"
+            fetchPriority="high"
+          />
+        </span>
+        <PolaroidChristmasDecor enabled={winter} />
       </button>
       <span className="sr-only" id="portrait-help">
         Drag and release the photo. The mascot brings it back after ten seconds.

@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 export const christmasModeAvailable =
   import.meta.env.VITE_CHRISTMAS_MODE !== 'false'
 
 const preferenceKey = 'portfolio-christmas-mode'
+const snowFadeMs = 300
+type Mode = 'enabled' | 'fading' | 'disabled'
 
 function savedChristmasMode() {
   try {
@@ -14,9 +16,34 @@ function savedChristmasMode() {
 }
 
 export function useChristmasMode() {
-  const [enabled, setEnabled] = useState(
-    () => christmasModeAvailable && savedChristmasMode(),
+  const [mode, setMode] = useState<Mode>(() =>
+    christmasModeAvailable && savedChristmasMode() ? 'enabled' : 'disabled',
   )
+  const enabled = mode === 'enabled'
+
+  const setEnabled = useCallback((next: boolean) => {
+    if (next) {
+      setMode('enabled')
+      return
+    }
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    setMode((current) =>
+      reducedMotion || current === 'disabled' ? 'disabled' : 'fading',
+    )
+  }, [])
+
+  useEffect(() => {
+    if (mode !== 'fading') return
+
+    // Keep the snow mounted until its opacity transition finishes.
+    const timer = window.setTimeout(
+      () => setMode((current) => (current === 'fading' ? 'disabled' : current)),
+      snowFadeMs,
+    )
+    return () => window.clearTimeout(timer)
+  }, [mode])
 
   useEffect(() => {
     if (!christmasModeAvailable) return
@@ -27,7 +54,7 @@ export function useChristmasMode() {
     }
     window.addEventListener('storage', syncPreference)
     return () => window.removeEventListener('storage', syncPreference)
-  }, [])
+  }, [setEnabled])
 
   function toggle() {
     const next = !enabled
@@ -39,5 +66,5 @@ export function useChristmasMode() {
     }
   }
 
-  return { enabled, toggle }
+  return { enabled, showSnow: mode !== 'disabled', toggle }
 }

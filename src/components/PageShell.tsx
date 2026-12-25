@@ -1,50 +1,50 @@
 import type { ReactNode } from 'react'
 import { ChristmasSnow, ChristmasToggle } from './ChristmasMode'
-import { ChristmasScene } from './ChristmasScene'
-import { Header } from './Header'
+import { Header, type Page } from './Header'
 import { christmasModeAvailable, useChristmasMode } from './useChristmasMode'
+import { Swirl } from './Swirl'
 
 export function PageShell({
-  cv = false,
+  page,
   children,
 }: {
-  cv?: boolean
-  children: ReactNode | ((scene: ReactNode) => ReactNode)
+  page: Page
+  children: ReactNode | ((state: { winter: boolean }) => ReactNode)
 }) {
-  const { enabled, toggle } = useChristmasMode()
-  const christmasControl = christmasModeAvailable ? (
+  const { enabled, showSnow, toggle } = useChristmasMode()
+  const cv = page === 'cv'
+  const fullSwirl = page === 'home'
+
+  const controls = christmasModeAvailable ? (
     <ChristmasToggle enabled={enabled} onToggle={toggle} />
   ) : undefined
 
-  const showDecorations = christmasModeAvailable && enabled
-  const scene = showDecorations ? <ChristmasScene /> : null
+  const shellClass = cv
+    ? 'page-shell cv'
+    : 'crt-scanlines relative isolate grid min-h-dvh grid-rows-[auto_1fr] [--header-height:clamp(60px,10dvh,88px)] max-[520px]:[--header-height:5rem] overflow-clip bg-background px-[6vw] max-[620px]:px-[5vw] pb-[clamp(16px,3dvh,32px)] font-sans text-[clamp(0.9375rem,1.25vw,1.125rem)]/[1.45] text-ink outline-none max-[360px]:text-sm [@media(max-height:620px)]:text-sm'
 
   return (
-    <div
-      className={cv ? 'page-shell cv' : 'page-shell outline-none'}
-      id="home"
-      tabIndex={-1}
-    >
+    <div id="home" className={shellClass} data-page={page} tabIndex={-1}>
+      <Swirl
+        paused={cv}
+        fullOpacity={fullSwirl}
+        fixed={cv || page === 'experience'}
+      />
       <a
-        className={
-          cv
-            ? 'sr-only focus:not-sr-only'
-            : 'sr-only z-10 bg-surface px-4 py-2 focus:not-sr-only focus:absolute'
-        }
         href="#content"
+        className="fixed -top-20 left-4 z-20 bg-surface p-2 focus:top-4 print:hidden"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('content')?.focus()
+        }}
       >
         Skip to content
       </a>
-      <Header cv={cv} christmasControl={christmasControl} />
-      {typeof children === 'function' ? (
-        children(scene)
-      ) : (
-        <>
-          {children}
-          {scene}
-        </>
-      )}
-      {showDecorations && <ChristmasSnow />}
+      <Header page={page} controls={controls} />
+      {typeof children === 'function'
+        ? children({ winter: enabled })
+        : children}
+      {showSnow && <ChristmasSnow enabled={enabled} />}
     </div>
   )
 }
