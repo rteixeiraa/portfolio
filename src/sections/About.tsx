@@ -44,7 +44,7 @@ export function About({ winter }: { winter: boolean }) {
             <a href="https://www.junifeup.pt/">JuniFEUP</a>
           </span>
         </p>
-        <div className="flex items-end justify-between gap-[clamp(16px,3vw,40px)] max-[620px]:contents">
+        <div className="flex items-end justify-start gap-[clamp(14px,2.2vw,28px)] max-[620px]:contents">
           <div className="flex flex-col items-start gap-[clamp(14px,2.2dvh,22px)] max-[620px]:order-3 max-[620px]:w-full max-[620px]:max-w-80 max-[620px]:flex-col-reverse max-[620px]:items-center max-[620px]:gap-3 max-[620px]:[&_p_a]:py-3">
             <CvLinks />
             <a
@@ -54,7 +54,7 @@ export function About({ winter }: { winter: boolean }) {
               All projects →
             </a>
           </div>
-          <div className="relative mr-[calc(var(--player-size)*0.2)] mb-[calc(var(--player-size)*-0.06)] aspect-square w-[var(--player-size)] flex-none [--player-size:min(9.5vw,14.5dvh)] max-[620px]:col-start-1 max-[620px]:row-start-1 max-[620px]:self-end max-[620px]:translate-x-[calc(var(--photo-width)*0.77)] max-[620px]:[--player-size:min(24vw,11svh)]">
+          <div className="relative mb-[calc(var(--player-size)*-0.06)] aspect-square w-[var(--player-size)] flex-none [--player-size:min(7.8vw,11.8dvh)] max-[620px]:col-start-1 max-[620px]:row-start-1 max-[620px]:mr-[calc(var(--player-size)*0.2)] max-[620px]:self-end max-[620px]:translate-x-[calc(var(--photo-width)*0.77)] max-[620px]:[--player-size:min(24vw,11svh)]">
             <PortfolioMascot mascot={mascot} football={football} />
             <span
               ref={football}
