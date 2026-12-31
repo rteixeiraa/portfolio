@@ -8,6 +8,8 @@ import {
   useState,
 } from 'react'
 import type { PointerEvent, RefObject } from 'react'
+import newYear from '../assets/new-year.webp'
+import newYearStill from '../assets/new-year-still.webp'
 import portrait from '../assets/rodrigo.webp'
 
 type Point = { x: number; y: number }
@@ -21,6 +23,7 @@ type Drag = {
   moved: boolean
 }
 
+const newYearAvailable = import.meta.env.VITE_NEW_YEAR_MODE === 'true'
 const storageKey = 'portfolio-portrait-pin'
 const inset = 12
 const clamp = (value: number, min: number, max: number) =>
@@ -50,6 +53,8 @@ function measure(slot: HTMLDivElement) {
   const rect = slot.getBoundingClientRect()
   return {
     origin: { x: rect.left + window.scrollX, y: rect.top + window.scrollY },
+    // Keep the part of the fanned hand above the photo within reach.
+    top: inset + (slot.querySelector('picture') ? rect.height * 0.14 : 0),
     travel: Math.max(
       1,
       document.documentElement.clientWidth - rect.width - 2 * inset,
@@ -62,7 +67,7 @@ function locate(pin: Pin | null, bounds: ReturnType<typeof measure>): Point {
   return pin
     ? {
         x: inset + clamp(pin.horizontal, 0, 1) * bounds.travel,
-        y: clamp(pin.top, inset, bounds.bottom),
+        y: clamp(pin.top, bounds.top, bounds.bottom),
       }
     : bounds.origin
 }
@@ -214,7 +219,7 @@ export function DraggablePortrait({
       ),
       top: clamp(
         active.pointer.y + window.scrollY - active.grip.y,
-        inset,
+        bounds.top,
         bounds.bottom,
       ),
     }
@@ -290,7 +295,7 @@ export function DraggablePortrait({
   }
   return (
     <div
-      className={`relative m-0 aspect-[3/4] w-[min(15.6vw,24dvh)] max-[620px]:w-[min(25.5vw,19dvh)] ${className}`}
+      className={`relative m-0 aspect-[3/4] w-[min(15.6vw,24dvh)] max-[620px]:w-[var(--photo-width)] ${className}`}
       ref={slot}
     >
       {pin && (
@@ -318,7 +323,7 @@ export function DraggablePortrait({
         onLostPointerCapture={(event) => finish(event, false)}
         onDoubleClick={reset}
       >
-        <span className="pixel-bezel block size-full bg-[#fffdf6] p-[min(0.78vw,1.2dvh)] pb-[min(2.65vw,4.1dvh)] shadow-[inset_0_calc(-1*var(--step))_#d3cebb] max-[620px]:p-[1.3vw] max-[620px]:pb-[4.4vw]">
+        <span className="pixel-bezel block size-full bg-[#fffdf6] p-[min(0.78vw,1.2dvh)] pb-[min(2.65vw,4.1dvh)] shadow-[inset_0_calc(-1*var(--step))_#d3cebb] max-[620px]:p-[5%] max-[620px]:pb-[17%]">
           <img
             src={portrait}
             alt="Rodrigo Teixeira outdoors by the water"
@@ -330,6 +335,22 @@ export function DraggablePortrait({
           />
         </span>
         <PolaroidChristmasDecor enabled={winter} />
+        {newYearAvailable && !winter && (
+          <picture className="pointer-events-none absolute after:pointer-events-auto after:absolute after:inset-x-[7%] after:bottom-[6%] after:h-1/2 -top-[40%] -left-[4%] w-[108%] drop-shadow-[0_5px_4px_#101b3533]">
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcSet={newYearStill}
+            />
+            <img
+              src={newYear}
+              width="288"
+              height="228"
+              alt=""
+              draggable={false}
+              className="block h-auto w-full"
+            />
+          </picture>
+        )}
       </button>
       <span className="sr-only" id="portrait-help">
         Drag and release the photo. The mascot brings it back after ten seconds.

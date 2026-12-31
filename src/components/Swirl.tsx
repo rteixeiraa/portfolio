@@ -121,9 +121,9 @@ export function Swirl({
         ref={ref}
         width={width}
         height={height}
-        className="size-full object-cover object-[77%_center] [image-rendering:pixelated]"
+        className={`size-full object-cover object-[77%_center] [image-rendering:pixelated] ${fullOpacity ? 'max-[620px]:h-[58%]' : ''}`}
       />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--paper)_82%,transparent),color-mix(in_srgb,var(--paper)_76%,transparent)_40%,transparent_84%),linear-gradient(color-mix(in_srgb,var(--paper)_80%,transparent),transparent_25%,transparent_72%,color-mix(in_srgb,var(--paper)_80%,transparent))] max-[620px]:bg-[linear-gradient(color-mix(in_srgb,var(--paper)_80%,transparent),color-mix(in_srgb,var(--paper)_78%,transparent)_42%,transparent_76%,color-mix(in_srgb,var(--paper)_65%,transparent))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--paper)_82%,transparent),color-mix(in_srgb,var(--paper)_76%,transparent)_40%,transparent_84%),linear-gradient(color-mix(in_srgb,var(--paper)_80%,transparent),transparent_25%,transparent_72%,color-mix(in_srgb,var(--paper)_80%,transparent))] max-[620px]:bg-[linear-gradient(color-mix(in_srgb,var(--paper)_80%,transparent),color-mix(in_srgb,var(--paper)_78%,transparent)_42%,transparent_76%,color-mix(in_srgb,var(--paper)_65%,transparent))] max-[620px]:[[data-page=home]_&]:bg-[linear-gradient(var(--paper),transparent_24%,color-mix(in_srgb,var(--paper)_18%,transparent)_32%,var(--paper)_55%)]" />
     </div>
   )
 }

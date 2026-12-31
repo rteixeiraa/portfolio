@@ -9,9 +9,9 @@ type Mode = 'enabled' | 'fading' | 'disabled'
 
 function savedChristmasMode() {
   try {
-    return localStorage.getItem(preferenceKey) !== 'off'
+    return localStorage.getItem(preferenceKey) === 'on'
   } catch {
-    return true
+    return false
   }
 }
 

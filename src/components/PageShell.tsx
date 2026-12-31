@@ -21,7 +21,7 @@ export function PageShell({
 
   const shellClass = cv
     ? 'page-shell cv'
-    : 'crt-scanlines relative isolate grid min-h-dvh grid-rows-[auto_1fr] [--header-height:clamp(60px,10dvh,88px)] max-[520px]:[--header-height:5rem] overflow-clip bg-background px-[6vw] max-[620px]:px-[5vw] pb-[clamp(16px,3dvh,32px)] font-sans text-[clamp(0.9375rem,1.25vw,1.125rem)]/[1.45] text-ink outline-none max-[360px]:text-sm [@media(max-height:620px)]:text-sm'
+    : 'crt-scanlines relative isolate grid min-h-dvh grid-rows-[auto_1fr] [--header-height:clamp(60px,10dvh,88px)] max-[620px]:[--header-height:4rem] max-[359px]:[--header-height:5rem] overflow-clip bg-background px-[6vw] max-[620px]:px-[5vw] pb-[clamp(16px,3dvh,32px)] font-sans text-[clamp(0.9375rem,1.25vw,1.125rem)]/[1.45] text-ink outline-none max-[360px]:text-sm [@media(max-height:620px)]:text-sm'
 
   return (
     <div id="home" className={shellClass} data-page={page} tabIndex={-1}>

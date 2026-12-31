@@ -76,7 +76,7 @@ export function Header({
   return (
     <header
       className={[
-        'flex items-center gap-[clamp(20px,3vw,44px)] font-mono text-[clamp(0.875rem,1.2vw,1.1rem)]/[1.4] max-[520px]:grid max-[520px]:grid-cols-[1fr_auto] max-[520px]:grid-rows-[46px_34px] max-[520px]:gap-0 print:hidden',
+        'flex items-center gap-[clamp(20px,3vw,44px)] font-mono text-[clamp(0.875rem,1.2vw,1.1rem)]/[1.4] max-[620px]:gap-[3vw] max-[359px]:grid max-[359px]:grid-cols-[1fr_auto] max-[359px]:grid-rows-[46px_34px] max-[359px]:gap-0 print:hidden',
         cv
           ? 'border-b border-line pt-[1.15rem] pb-[1.025rem] min-[501px]:pt-[1.6rem] min-[501px]:pb-[1.225rem]'
           : 'h-[var(--header-height)]',
@@ -85,7 +85,7 @@ export function Header({
         .join(' ')}
     >
       <a
-        className="monogram no-underline max-[520px]:text-[1.85rem]"
+        className="monogram no-underline max-[620px]:text-[1.85rem]"
         aria-label="Rodrigo Teixeira home"
         href="/#home"
       >
@@ -94,7 +94,7 @@ export function Header({
       <nav
         ref={navigation}
         aria-label="Portfolio"
-        className="relative mr-auto flex items-center gap-[clamp(16px,2vw,32px)] max-[520px]:col-span-full max-[520px]:row-start-2 max-[520px]:gap-6 max-[520px]:text-[clamp(12px,3.6vw,15px)]"
+        className="relative mr-auto flex items-center gap-[clamp(16px,2vw,32px)] max-[620px]:gap-[3.5vw] max-[620px]:text-[clamp(0.75rem,3.35vw,0.9375rem)] max-[359px]:col-span-full max-[359px]:row-start-2 max-[359px]:gap-6 max-[359px]:text-[clamp(12px,3.6vw,15px)]"
       >
         {links.map(({ id, key, label, href }) => (
           <a
@@ -116,7 +116,7 @@ export function Header({
           />
         )}
       </nav>
-      <div className="flex items-center gap-[0.55rem] max-[520px]:col-start-2 max-[520px]:row-start-1">
+      <div className="flex items-center gap-[0.55rem] max-[620px]:gap-1.5 max-[359px]:col-start-2 max-[359px]:row-start-1">
         <ThemeToggle />
         {controls}
       </div>
